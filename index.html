@@ -551,7 +551,7 @@
       </div>
 
       <form class="footer-bar" onsubmit="addNewComment(event)">
-        <img class="avatar-sm" src="profil1.jpg" alt="Dein Bild" data-initials="DU" onerror="handleImgError(this)">
+        <img class="avatar-sm" src="mrberger.jpg" alt="Dein Bild" data-initials="DU" onerror="handleImgError(this)">
         <input class="write-input" id="writeInput" type="text" placeholder="Kommentar hinzufügen...">
         <button class="write-btn" type="submit">Posten</button>
       </form>
@@ -624,12 +624,11 @@
       var safeText = escapeHtml(text);
 
       commentEl.innerHTML =
-        '<img class="avatar" src="profil1.jpg" alt="Dein Profilbild" data-initials="DU" onerror="handleImgError(this)">' +
+        '<img class="avatar" src="mrberger.jpeg" alt="Dein Profilbild" data-initials="DU" onerror="handleImgError(this)">' +
         '<div class="body-col">' +
           '<div class="top-line">' +
             '<div class="user-wrap">' +
-              '<span class="username">du_selbst</span>' +
-              '<span class="badge">Ersteller</span>' +
+              '<span class="username">best_teacher_at_the_gdp</span>' +
             '</div>' +
           '</div>' +
           '<p class="text">' + safeText + '</p>' +
@@ -637,8 +636,8 @@
           '<details class="reply-dropdown">' +
             '<summary class="reply-summary">Antworten</summary>' +
             '<div class="replies-container"></div>' +
-            '<form class="reply-form" onsubmit="addReply(event, this, \'du_selbst\')">' +
-              '<input class="reply-input" type="text" placeholder="Antwort an @du_selbst...">' +
+            '<form class="reply-form" onsubmit="addReply(event, this, \'best_teacher_at_the_gdp\')">' +
+              '<input class="reply-input" type="text" placeholder="Antwort an @best_teacher_at_the_gdp...">' +
               '<button class="reply-submit" type="submit">Senden</button>' +
             '</form>' +
           '</details>' +
@@ -670,8 +669,7 @@
         '<div class="body-col">' +
           '<div class="top-line">' +
             '<div class="user-wrap">' +
-              '<span class="username">du_selbst</span>' +
-              '<span class="badge">Ersteller</span>' +
+              '<span class="username">best_teacher_at_the_gdp</span>' +
             '</div>' +
           '</div>' +
           '<p class="text">' + escapeHtml(text) + '</p>' +
