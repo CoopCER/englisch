@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Post & Kommentarsektion</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      background-color: #f2f4f7;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 20px 14px;
+      color: #161823;
+    }
+
+    /* Gesamt-Layout: Links Originalbeitrag, rechts Kommentare */
+    .post-layout {
+      width: 100%;
+      max-width: 860px;
+      background: #ffffff;
+      border-radius: 16px;
+      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.12);
+      overflow: hidden;
+      display: flex;
+      flex-direction: row;
+    }
+
+    /* Linke Seite: Platzhalter für den Originalbeitrag */
+    .media-side {
+      flex: 1.1;
+      background: #121212;
+      min-height: 520px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .media-side img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .media-placeholder {
+      width: 100%;
+      height: 100%;
+      min-height: 520px;
+      background: linear-gradient(135deg, #1f1f23 0%, #2c2c34 100%);
+      color: #ffffff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 24px;
+      gap: 10px;
+    }
+
+    .media-placeholder-icon {
+      width: 56px;
+      height: 56px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 26px;
+    }
+
+    .media-placeholder-title {
+      font-size: 16px;
+      font-weight: 700;
+    }
+
+    .media-placeholder-sub {
+      font-size: 12px;
+      color: #a1a1aa;
+      max-width: 240px;
+      line-height: 1.4;
+    }
+
+    /* Rechte Seite: Kommentarspalte */
+    .box {
+      flex: 1;
+      min-width: 320px;
+      max-width: 430px;
+      background: #ffffff;
+      display: flex;
+      flex-direction: column;
+      max-height: 620px;
+    }
+
+    .header {
+      padding: 14px 18px;
+      border-bottom: 1px solid #eeeeee;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .title {
+      font-size: 15px;
+      font-weight: 700;
+    }
+
+    .dropdown {
+      background: #f1f1f2;
+      color: #161823;
+      border: 1px solid #e2e2e5;
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .comments {
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      overflow-y: auto;
+      flex: 1;
+    }
+
+    .comment {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      object-fit: cover;
+      flex-shrink: 0;
+      background: #e4e6eb;
+    }
+
+    .avatar-sm {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      object-fit: cover;
+      flex-shrink: 0;
+      background: #e4e6eb;
+    }
+
+    .avatar-xs {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      object-fit: cover;
+      flex-shrink: 0;
+      background: #e4e6eb;
+    }
+
+    .avatar-fallback {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: #fe2c55;
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 12px;
+      user-select: none;
+    }
+
+    .body-col {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .top-line {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 3px;
+    }
+
+    .user-wrap {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      min-width: 0;
+    }
+
+    .username {
+      font-size: 13px;
+      font-weight: 600;
+      color: #65676b;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .badge {
+      background: #fe2c55;
+      color: #ffffff;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: 4px;
+      flex-shrink: 0;
+    }
+
+    .text {
+      font-size: 14px;
+      line-height: 1.4;
+      color: #161823;
+      margin-bottom: 5px;
+      word-break: break-word;
+    }
+
+    .meta {
+      font-size: 12px;
+      color: #8a8b91;
+    }
+
+    /* Interaktiver Like-Button */
+    .like-btn {
+      background: none;
+      border: none;
+      text-align: center;
+      font-size: 12px;
+      color: #8a8b91;
+      flex-shrink: 0;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      line-height: 1.2;
+      padding: 2px 4px;
+      user-select: none;
+    }
+
+    .like-btn .heart {
+      font-size: 16px;
+      transition: transform 0.12s ease;
+    }
+
+    .like-btn:active .heart {
+      transform: scale(1.25);
+    }
+
+    .like-btn.liked {
+      color: #fe2c55;
+    }
+
+    /* Antwort-Dropdown & verschachtelte Antworten */
+    details.reply-dropdown {
+      margin-top: 8px;
+    }
+
+    details.reply-dropdown > summary {
+      list-style: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 12px;
+      font-weight: 600;
+      color: #65676b;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    details.reply-dropdown > summary::-webkit-details-marker {
+      display: none;
+    }
+
+    details.reply-dropdown > summary::before {
+      content: "—";
+      color: #c4c4c7;
+    }
+
+    details.reply-dropdown > summary::after {
+      content: "▾";
+      font-size: 11px;
+    }
+
+    .replies-container {
+      margin-top: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .reply-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .reply-item .text {
+      font-size: 13px;
+      margin-bottom: 3px;
+    }
+
+    /* Eingabe direkt im Antwort-Dropdown */
+    .reply-form {
+      margin-top: 8px;
+      display: flex;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .reply-input {
+      flex: 1;
+      min-width: 0;
+      border: 1px solid #d8dbe0;
+      border-radius: 16px;
+      background: #f6f7f9;
+      padding: 6px 10px;
+      font-size: 12px;
+      color: #161823;
+      outline: none;
+    }
+
+    .reply-submit {
+      background: #fe2c55;
+      color: #ffffff;
+      border: none;
+      border-radius: 14px;
+      padding: 6px 10px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    /* Untere Schreibzeile */
+    .footer-bar {
+      width: 100%;
+      border-top: 1px solid #eeeeee;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: #fafafa;
+      flex-shrink: 0;
+    }
+
+    .write-input {
+      flex: 1;
+      min-width: 0;
+      width: 100%;
+      background: #f1f1f2;
+      color: #161823;
+      border: 1px solid #e2e2e5;
+      border-radius: 20px;
+      padding: 9px 14px;
+      font-size: 13px;
+      outline: none;
+    }
+
+    .write-btn {
+      background: none;
+      border: none;
+      font-size: 13px;
+      font-weight: 700;
+      color: #fe2c55;
+      flex-shrink: 0;
+      cursor: pointer;
+      padding: 6px 4px;
+    }
+
+    /* Responsive für schmale Bildschirme */
+    @media (max-width: 700px) {
+      .post-layout {
+        flex-direction: column;
+        max-width: 430px;
+      }
+
+      .media-side,
+      .media-placeholder {
+        min-height: 280px;
+      }
+
+      .box {
+        max-width: 100%;
+        max-height: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="post-layout">
+    <!-- LINKE SEITE: PLATZHALTER FÜR ORIGINALBEITRAG -->
+    <div class="media-side">
+      <!-- Wenn du dein echtes Beitragsbild einsetzen willst, lösche das div "media-placeholder" und nutze:
+           <img src="beitrag.jpg" alt="Originalbeitrag"> -->
+      <div class="media-placeholder">
+        <div class="media-placeholder-icon">🖼️</div>
+        <div class="media-placeholder-title">Originalbeitrag Platzhalter</div>
+        <div class="media-placeholder-sub">Hier erscheint dein Beitragsbild oder Video-Thumbnail.</div>
+      </div>
+    </div>
+
+    <!-- RECHTE SEITE: KOMMENTARSPALTE -->
+    <div class="box">
+      <div class="header">
+        <span class="title" id="commentTitle">4 Kommentare</span>
+        <select class="dropdown" id="sortSelect" onchange="sortComments()" aria-label="Kommentare sortieren">
+          <option value="top">Top-Kommentare</option>
+          <option value="newest">Neueste zuerst</option>
+        </select>
+      </div>
+
+      <div class="comments" id="commentsList">
+        <!-- KOMMENTAR 1 -->
+        <div class="comment" data-likes="412" data-order="1">
+          <img class="avatar" src="profil1.jpg" alt="Profilbild 1" data-initials="VE" onerror="handleImgError(this)">
+          <div class="body-col">
+            <div class="top-line">
+              <div class="user-wrap">
+                <span class="username">veelover_1</span>
+              </div>
+            </div>
+            <p class="text">You go girllll 🤏🏼🤏🏼✨</p>
+            <div class="meta">vor 2 Std.</div>
+
+            <details class="reply-dropdown" open>
+              <summary class="reply-summary">1 Antwort anzeigen</summary>
+              <div class="replies-container">
+                <div class="reply-item">
+                  <img class="avatar-xs" src="vee.webp" alt="Antwort Profilbild" data-initials="VO" onerror="handleImgError(this)">
+                  <div class="body-col">
+                    <div class="top-line">
+                      <div class="user-wrap">
+                        <span class="username">vee_official</span>
+                        <span class="badge">Ersteller</span>
+                      </div>
+                    </div>
+                    <p class="text">Thank you so much babe!! 💕😭</p>
+                    <div class="meta">vor 1 Std.</div>
+                  </div>
+                  <button class="like-btn" type="button" onclick="toggleLike(this)">
+                    <span class="heart">♡</span>
+                    <span class="like-count">45</span>
+                  </button>
+                </div>
+              </div>
+              <form class="reply-form" onsubmit="addReply(event, this, 'veelover_1')">
+                <input class="reply-input" type="text" placeholder="Antwort an @veelover_1...">
+                <button class="reply-submit" type="submit">Senden</button>
+              </form>
+            </details>
+          </div>
+          <button class="like-btn" type="button" onclick="toggleLike(this)">
+            <span class="heart">♡</span>
+            <span class="like-count">412</span>
+          </button>
+        </div>
+
+        <!-- KOMMENTAR 2 -->
+        <div class="comment" data-likes="89" data-order="2">
+          <img class="avatar" src="profil2.jpg" alt="Profilbild 2" data-initials="DN" onerror="handleImgError(this)">
+          <div class="body-col">
+            <div class="top-line">
+              <div class="user-wrap">
+                <span class="username">dave_ny</span>
+              </div>
+            </div>
+            <p class="text">i would never do something like this. this girl is crazy😳</p>
+            <div class="meta">vor 1 Std.</div>
+
+            <details class="reply-dropdown">
+              <summary class="reply-summary">Antworten</summary>
+              <div class="replies-container"></div>
+              <form class="reply-form" onsubmit="addReply(event, this, 'dave_ny')">
+                <input class="reply-input" type="text" placeholder="Antwort an @dave_ny...">
+                <button class="reply-submit" type="submit">Senden</button>
+              </form>
+            </details>
+          </div>
+          <button class="like-btn" type="button" onclick="toggleLike(this)">
+            <span class="heart">♡</span>
+            <span class="like-count">89</span>
+          </button>
+        </div>
+
+        <!-- KOMMENTAR 3 -->
+        <div class="comment" data-likes="17" data-order="3">
+          <img class="avatar" src="profil3.jpg" alt="Profilbild 3" data-initials="LW" onerror="handleImgError(this)">
+          <div class="body-col">
+            <div class="top-line">
+              <div class="user-wrap">
+                <span class="username">lias_world</span>
+              </div>
+            </div>
+            <p class="text">what is nerve??</p>
+            <div class="meta">vor 24 Min.</div>
+
+            <details class="reply-dropdown">
+              <summary class="reply-summary">Antworten</summary>
+              <div class="replies-container"></div>
+              <form class="reply-form" onsubmit="addReply(event, this, 'lias_world')">
+                <input class="reply-input" type="text" placeholder="Antwort an @lias_world...">
+                <button class="reply-submit" type="submit">Senden</button>
+              </form>
+            </details>
+          </div>
+          <button class="like-btn" type="button" onclick="toggleLike(this)">
+            <span class="heart">♡</span>
+            <span class="like-count">17</span>
+          </button>
+        </div>
+
+        <!-- KOMMENTAR 4 -->
+        <div class="comment" data-likes="17" data-order="4">
+          <img class="avatar" src="profil4.jpg" alt="Profilbild 4" data-initials="VI" onerror="handleImgError(this)">
+          <div class="body-col">
+            <div class="top-line">
+              <div class="user-wrap">
+                <span class="username">Vee+Ian&lt;3&gt;</span>
+              </div>
+            </div>
+            <p class="text">vee we love you🥰🫶🏼</p>
+            <div class="meta">vor 24 Min.</div>
+
+            <details class="reply-dropdown">
+              <summary class="reply-summary">Antworten</summary>
+              <div class="replies-container"></div>
+              <form class="reply-form" onsubmit="addReply(event, this, 'Vee+Ian<3>')">
+                <input class="reply-input" type="text" placeholder="Antwort an @Vee+Ian=&lt;3&gt;...">
+                <button class="reply-submit" type="submit">Senden</button>
+              </form>
+            </details>
+          </div>
+          <button class="like-btn" type="button" onclick="toggleLike(this)">
+            <span class="heart">♡</span>
+            <span class="like-count">17</span>
+          </button>
+        </div>
+      </div>
+
+      <form class="footer-bar" onsubmit="addNewComment(event)">
+        <img class="avatar-sm" src="profil1.jpg" alt="Dein Bild" data-initials="DU" onerror="handleImgError(this)">
+        <input class="write-input" id="writeInput" type="text" placeholder="Kommentar hinzufügen...">
+        <button class="write-btn" type="submit">Posten</button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    var nextOrder = 5;
+
+    function handleImgError(img) {
+      var fallback = document.createElement("div");
+      fallback.className = img.className + " avatar-fallback";
+      fallback.textContent = img.getAttribute("data-initials") || "?";
+      if (img.parentNode) {
+        img.parentNode.replaceChild(fallback, img);
+      }
+    }
+
+    function toggleLike(btn) {
+      var heart = btn.querySelector(".heart");
+      var countEl = btn.querySelector(".like-count");
+      var count = parseInt(countEl.textContent, 10) || 0;
+      var isLiked = btn.classList.contains("liked");
+
+      if (isLiked) {
+        btn.classList.remove("liked");
+        heart.textContent = "♡";
+        count = Math.max(0, count - 1);
+      } else {
+        btn.classList.add("liked");
+        heart.textContent = "♥";
+        count = count + 1;
+      }
+
+      countEl.textContent = String(count);
+
+      var parentComment = btn.closest(".comment");
+      if (parentComment && btn.parentElement === parentComment) {
+        parentComment.setAttribute("data-likes", String(count));
+      }
+    }
+
+    function escapeHtml(str) {
+      return str
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function updateCount() {
+      var list = document.getElementById("commentsList");
+      var title = document.getElementById("commentTitle");
+      var count = list.querySelectorAll(":scope > .comment").length;
+      title.textContent = count + (count === 1 ? " Kommentar" : " Kommentare");
+    }
+
+    function addNewComment(event) {
+      if (event) event.preventDefault();
+      var input = document.getElementById("writeInput");
+      var text = input.value.trim();
+      if (!text) return;
+
+      var list = document.getElementById("commentsList");
+      var commentEl = document.createElement("div");
+      commentEl.className = "comment";
+      commentEl.setAttribute("data-likes", "0");
+      commentEl.setAttribute("data-order", String(nextOrder++));
+
+      var safeText = escapeHtml(text);
+
+      commentEl.innerHTML =
+        '<img class="avatar" src="profil1.jpg" alt="Dein Profilbild" data-initials="DU" onerror="handleImgError(this)">' +
+        '<div class="body-col">' +
+          '<div class="top-line">' +
+            '<div class="user-wrap">' +
+              '<span class="username">du_selbst</span>' +
+              '<span class="badge">Ersteller</span>' +
+            '</div>' +
+          '</div>' +
+          '<p class="text">' + safeText + '</p>' +
+          '<div class="meta">Gerade eben</div>' +
+          '<details class="reply-dropdown">' +
+            '<summary class="reply-summary">Antworten</summary>' +
+            '<div class="replies-container"></div>' +
+            '<form class="reply-form" onsubmit="addReply(event, this, \'du_selbst\')">' +
+              '<input class="reply-input" type="text" placeholder="Antwort an @du_selbst...">' +
+              '<button class="reply-submit" type="submit">Senden</button>' +
+            '</form>' +
+          '</details>' +
+        '</div>' +
+        '<button class="like-btn" type="button" onclick="toggleLike(this)">' +
+          '<span class="heart">♡</span>' +
+          '<span class="like-count">0</span>' +
+        '</button>';
+
+      list.insertBefore(commentEl, list.firstChild);
+      input.value = "";
+      updateCount();
+    }
+
+    function addReply(event, form, targetUser) {
+      if (event) event.preventDefault();
+      var input = form.querySelector(".reply-input");
+      var text = input.value.trim();
+      if (!text) return;
+
+      var details = form.closest("details");
+      var container = details.querySelector(".replies-container");
+      var summary = details.querySelector(".reply-summary");
+
+      var replyEl = document.createElement("div");
+      replyEl.className = "reply-item";
+      replyEl.innerHTML =
+        '<img class="avatar-xs" src="profil1.jpg" alt="Dein Profilbild" data-initials="DU" onerror="handleImgError(this)">' +
+        '<div class="body-col">' +
+          '<div class="top-line">' +
+            '<div class="user-wrap">' +
+              '<span class="username">du_selbst</span>' +
+              '<span class="badge">Ersteller</span>' +
+            '</div>' +
+          '</div>' +
+          '<p class="text">' + escapeHtml(text) + '</p>' +
+          '<div class="meta">Gerade eben</div>' +
+        '</div>' +
+        '<button class="like-btn" type="button" onclick="toggleLike(this)">' +
+          '<span class="heart">♡</span>' +
+          '<span class="like-count">0</span>' +
+        '</button>';
+
+      container.appendChild(replyEl);
+      input.value = "";
+
+      var replyCount = container.querySelectorAll(".reply-item").length;
+      summary.textContent = replyCount + (replyCount === 1 ? " Antwort anzeigen" : " Antworten anzeigen");
+    }
+
+    function sortComments() {
+      var list = document.getElementById("commentsList");
+      var mode = document.getElementById("sortSelect").value;
+      var items = Array.prototype.slice.call(list.querySelectorAll(":scope > .comment"));
+
+      items.sort(function (a, b) {
+        if (mode === "top") {
+          return Number(b.getAttribute("data-likes") || 0) - Number(a.getAttribute("data-likes") || 0);
+        }
+        return Number(b.getAttribute("data-order") || 0) - Number(a.getAttribute("data-order") || 0);
+      });
+
+      for (var i = 0; i < items.length; i++) {
+        list.appendChild(items[i]);
+      }
+    }
+  </script>
+</body>
+</html>
