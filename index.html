@@ -419,8 +419,34 @@
       </div>
 
       <div class="comments" id="commentsList">
+        <div class="comment" data-likes="38631" data-order="1">
+          <img class="avatar" src="vee.webp" alt="Profilbild 2" data-initials="DN" onerror="handleImgError(this)">
+          <div class="body-col">
+            <div class="top-line">
+              <div class="user-wrap">
+                  <span class="username">vee_official</span>
+                  <span class="badge">Ersteller</span>
+              </div>
+            </div>
+            <p class="text">This was sooo sweet of him 🤩❤️✨</p>
+            <div class="meta">vor 3 Std.</div>
+
+            <details class="reply-dropdown">
+              <summary class="reply-summary">Antworten</summary>
+              <div class="replies-container"></div>
+              <form class="reply-form" onsubmit="addReply(event, this, 'dave_ny')">
+                <input class="reply-input" type="text" placeholder="Antwort an @dave_ny...">
+                <button class="reply-submit" type="submit">Senden</button>
+              </form>
+            </details>
+          </div>
+          <button class="like-btn" type="button" onclick="toggleLike(this)">
+            <span class="heart">♡</span>
+            <span class="like-count">38631</span>
+          </button>
+        </div>
         <!-- KOMMENTAR 1 -->
-        <div class="comment" data-likes="412" data-order="1">
+        <div class="comment" data-likes="412" data-order="2">
           <img class="avatar" src="profil1.jpg" alt="Profilbild 1" data-initials="VE" onerror="handleImgError(this)">
           <div class="body-col">
             <div class="top-line">
