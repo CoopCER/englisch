@@ -401,17 +401,15 @@
 </head>
 <body>
   <div class="post-layout">
-    <!-- LINKE SEITE: PLATZHALTER FÜR ORIGINALBEITRAG -->
+    <!-- LINKE SEITE: ORIGINALBEITRAG -->
     <div class="media-side">
-      <!-- Wenn du dein echtes Beitragsbild einsetzen willst, lösche das div "media-placeholder" und nutze:
-           <img src="beitrag.jpg" alt="Originalbeitrag"> -->
       <img src="original_post.jpeg" alt="Originalbeitrag">
     </div>
 
     <!-- RECHTE SEITE: KOMMENTARSPALTE -->
     <div class="box">
       <div class="header">
-        <span class="title" id="commentTitle">4 Kommentare</span>
+        <span class="title" id="commentTitle">11 Kommentare</span>
         <select class="dropdown" id="sortSelect" onchange="sortComments()" aria-label="Kommentare sortieren">
           <option value="top">Top-Kommentare</option>
           <option value="newest">Neueste zuerst</option>
@@ -419,13 +417,14 @@
       </div>
 
       <div class="comments" id="commentsList">
+        <!-- KOMMENTAR 1 (CREATOR PIN) -->
         <div class="comment" data-likes="38631" data-order="1">
-          <img class="avatar" src="vee.webp" alt="Profilbild 2" data-initials="DN" onerror="handleImgError(this)">
+          <img class="avatar" src="vee.webp" alt="Profilbild vee_official" data-initials="VO" onerror="handleImgError(this)">
           <div class="body-col">
             <div class="top-line">
               <div class="user-wrap">
-                  <span class="username">vee_official</span>
-                  <span class="badge">Ersteller</span>
+                <span class="username">vee_official</span>
+                <span class="badge">Ersteller</span>
               </div>
             </div>
             <p class="text">This was sooo sweet of him 🤩❤️✨</p>
@@ -434,8 +433,8 @@
             <details class="reply-dropdown">
               <summary class="reply-summary">Antworten</summary>
               <div class="replies-container"></div>
-              <form class="reply-form" onsubmit="addReply(event, this, 'dave_ny')">
-                <input class="reply-input" type="text" placeholder="Antwort an @dave_ny...">
+              <form class="reply-form" onsubmit="addReply(event, this, 'vee_official')">
+                <input class="reply-input" type="text" placeholder="Antwort an @vee_official...">
                 <button class="reply-submit" type="submit">Senden</button>
               </form>
             </details>
@@ -445,9 +444,10 @@
             <span class="like-count">38631</span>
           </button>
         </div>
-        <!-- KOMMENTAR 1 -->
-        <div class="comment" data-likes="412" data-order="2">
-          <img class="avatar" src="profil1.jpg" alt="Profilbild 1" data-initials="VE" onerror="handleImgError(this)">
+
+        <!-- KOMMENTAR 2 (girl_top.jpeg + vee.webp Antwort) -->
+        <div class="comment" data-likes="1240" data-order="2">
+          <img class="avatar" src="girl_top.jpeg" alt="Profilbild veelover_1" data-initials="VL" onerror="handleImgError(this)">
           <div class="body-col">
             <div class="top-line">
               <div class="user-wrap">
@@ -474,7 +474,7 @@
                   </div>
                   <button class="like-btn" type="button" onclick="toggleLike(this)">
                     <span class="heart">♡</span>
-                    <span class="like-count">45</span>
+                    <span class="like-count">198</span>
                   </button>
                 </div>
               </div>
@@ -486,13 +486,152 @@
           </div>
           <button class="like-btn" type="button" onclick="toggleLike(this)">
             <span class="heart">♡</span>
-            <span class="like-count">412</span>
+            <span class="like-count">1240</span>
           </button>
         </div>
 
-        <!-- KOMMENTAR 2 -->
-        <div class="comment" data-likes="89" data-order="2">
-          <img class="avatar" src="profil2.jpg" alt="Profilbild 2" data-initials="DN" onerror="handleImgError(this)">
+        <!-- KOMMENTAR 3 (man_random.jpeg: Alter weißer Mann kritisch + Konversation mit Teens) -->
+        <div class="comment" data-likes="643" data-order="3">
+          <img class="avatar" src="man_random.jpeg" alt="Profilbild richard_m_1961" data-initials="RM" onerror="handleImgError(this)">
+          <div class="body-col">
+            <div class="top-line">
+              <div class="user-wrap">
+                <span class="username">richard_m_1961</span>
+              </div>
+            </div>
+            <p class="text">Back in my day kids actually went outside and worked hard instead of risking their lives for views on the internet. This generation has completely lost common sense.</p>
+            <div class="meta">vor 2 Std.</div>
+
+            <details class="reply-dropdown" open>
+              <summary class="reply-summary">3 Antworten anzeigen</summary>
+              <div class="replies-container">
+                <div class="reply-item">
+                  <img class="avatar-xs" src="girl_blonde.jpeg" alt="Antwort Profilbild" data-initials="CH" onerror="handleImgError(this)">
+                  <div class="body-col">
+                    <div class="top-line">
+                      <div class="user-wrap">
+                        <span class="username">chloeee.xoxo</span>
+                      </div>
+                    </div>
+                    <p class="text">ok boomer nobody asked 😭😭 let her live</p>
+                    <div class="meta">vor 1 Std.</div>
+                  </div>
+                  <button class="like-btn" type="button" onclick="toggleLike(this)">
+                    <span class="heart">♡</span>
+                    <span class="like-count">412</span>
+                  </button>
+                </div>
+
+                <div class="reply-item">
+                  <img class="avatar-xs" src="boy_insta.jpeg" alt="Antwort Profilbild" data-initials="TY" onerror="handleImgError(this)">
+                  <div class="body-col">
+                    <div class="top-line">
+                      <div class="user-wrap">
+                        <span class="username">tyler.wav</span>
+                      </div>
+                    </div>
+                    <p class="text">bro thinks this is facebook 💀 go back to yelling at clouds unc</p>
+                    <div class="meta">vor 58 Min.</div>
+                  </div>
+                  <button class="like-btn" type="button" onclick="toggleLike(this)">
+                    <span class="heart">♡</span>
+                    <span class="like-count">289</span>
+                  </button>
+                </div>
+
+                <div class="reply-item">
+                  <img class="avatar-xs" src="man_random.jpeg" alt="Antwort Profilbild" data-initials="RM" onerror="handleImgError(this)">
+                  <div class="body-col">
+                    <div class="top-line">
+                      <div class="user-wrap">
+                        <span class="username">richard_m_1961</span>
+                      </div>
+                    </div>
+                    <p class="text">Watch your language young man. You'll understand when you pay taxes.</p>
+                    <div class="meta">vor 41 Min.</div>
+                  </div>
+                  <button class="like-btn" type="button" onclick="toggleLike(this)">
+                    <span class="heart">♡</span>
+                    <span class="like-count">14</span>
+                  </button>
+                </div>
+              </div>
+              <form class="reply-form" onsubmit="addReply(event, this, 'richard_m_1961')">
+                <input class="reply-input" type="text" placeholder="Antwort an @richard_m_1961...">
+                <button class="reply-submit" type="submit">Senden</button>
+              </form>
+            </details>
+          </div>
+          <button class="like-btn" type="button" onclick="toggleLike(this)">
+            <span class="heart">♡</span>
+            <span class="like-count">643</span>
+          </button>
+        </div>
+
+        <!-- KOMMENTAR 4 (vee_ian.jpeg + Konversation) -->
+        <div class="comment" data-likes="519" data-order="4">
+          <img class="avatar" src="vee_ian.jpeg" alt="Profilbild vee.and.ian.forever" data-initials="VI" onerror="handleImgError(this)">
+          <div class="body-col">
+            <div class="top-line">
+              <div class="user-wrap">
+                <span class="username">vee.and.ian.forever</span>
+              </div>
+            </div>
+            <p class="text">STOP THE WAY HE LOOKS AT HER IN THIS 😭😭😭 literally my roman empire</p>
+            <div class="meta">vor 2 Std.</div>
+
+            <details class="reply-dropdown" open>
+              <summary class="reply-summary">2 Antworten anzeigen</summary>
+              <div class="replies-container">
+                <div class="reply-item">
+                  <img class="avatar-xs" src="vee_ian_highq.jpeg" alt="Antwort Profilbild" data-initials="VF" onerror="handleImgError(this)">
+                  <div class="body-col">
+                    <div class="top-line">
+                      <div class="user-wrap">
+                        <span class="username">veeian_edits</span>
+                      </div>
+                    </div>
+                    <p class="text">FRRR I rewatched this part like 50 times already 🫶🏼🥺</p>
+                    <div class="meta">vor 1 Std.</div>
+                  </div>
+                  <button class="like-btn" type="button" onclick="toggleLike(this)">
+                    <span class="heart">♡</span>
+                    <span class="like-count">94</span>
+                  </button>
+                </div>
+
+                <div class="reply-item">
+                  <img class="avatar-xs" src="girl_see.jpeg" alt="Antwort Profilbild" data-initials="MA" onerror="handleImgError(this)">
+                  <div class="body-col">
+                    <div class="top-line">
+                      <div class="user-wrap">
+                        <span class="username">maya.sunshine</span>
+                      </div>
+                    </div>
+                    <p class="text">if my future bf isn't like ian i don't want him Periodt.</p>
+                    <div class="meta">vor 49 Min.</div>
+                  </div>
+                  <button class="like-btn" type="button" onclick="toggleLike(this)">
+                    <span class="heart">♡</span>
+                    <span class="like-count">67</span>
+                  </button>
+                </div>
+              </div>
+              <form class="reply-form" onsubmit="addReply(event, this, 'vee.and.ian.forever')">
+                <input class="reply-input" type="text" placeholder="Antwort an @vee.and.ian.forever...">
+                <button class="reply-submit" type="submit">Senden</button>
+              </form>
+            </details>
+          </div>
+          <button class="like-btn" type="button" onclick="toggleLike(this)">
+            <span class="heart">♡</span>
+            <span class="like-count">519</span>
+          </button>
+        </div>
+
+        <!-- KOMMENTAR 5 (boy_insta.jpeg) -->
+        <div class="comment" data-likes="289" data-order="5">
+          <img class="avatar" src="boy_insta.jpeg" alt="Profilbild dave_ny" data-initials="DN" onerror="handleImgError(this)">
           <div class="body-col">
             <div class="top-line">
               <div class="user-wrap">
@@ -513,25 +652,59 @@
           </div>
           <button class="like-btn" type="button" onclick="toggleLike(this)">
             <span class="heart">♡</span>
-            <span class="like-count">89</span>
+            <span class="like-count">289</span>
           </button>
         </div>
 
-        <!-- KOMMENTAR 3 -->
-        <div class="comment" data-likes="17" data-order="3">
-          <img class="avatar" src="profil3.jpg" alt="Profilbild 3" data-initials="LW" onerror="handleImgError(this)">
+        <!-- KOMMENTAR 6 (girl_facebook.jpeg + Konversation über Nerve) -->
+        <div class="comment" data-likes="174" data-order="6">
+          <img class="avatar" src="girl_facebook.jpeg" alt="Profilbild lias_world" data-initials="LW" onerror="handleImgError(this)">
           <div class="body-col">
             <div class="top-line">
               <div class="user-wrap">
                 <span class="username">lias_world</span>
               </div>
             </div>
-            <p class="text">what is nerve??</p>
-            <div class="meta">vor 24 Min.</div>
+            <p class="text">wait what is nerve?? why is everyone talking about it</p>
+            <div class="meta">vor 52 Min.</div>
 
-            <details class="reply-dropdown">
-              <summary class="reply-summary">Antworten</summary>
-              <div class="replies-container"></div>
+            <details class="reply-dropdown" open>
+              <summary class="reply-summary">2 Antworten anzeigen</summary>
+              <div class="replies-container">
+                <div class="reply-item">
+                  <img class="avatar-xs" src="vee_headphones.jpeg" alt="Antwort Profilbild" data-initials="ZK" onerror="handleImgError(this)">
+                  <div class="body-col">
+                    <div class="top-line">
+                      <div class="user-wrap">
+                        <span class="username">zoe_kicks</span>
+                      </div>
+                    </div>
+                    <p class="text">girl download it rn!! it's basically truth or dare except u actually get paid real cash 👀💸</p>
+                    <div class="meta">vor 44 Min.</div>
+                  </div>
+                  <button class="like-btn" type="button" onclick="toggleLike(this)">
+                    <span class="heart">♡</span>
+                    <span class="like-count">53</span>
+                  </button>
+                </div>
+
+                <div class="reply-item">
+                  <img class="avatar-xs" src="girl_facebook.jpeg" alt="Antwort Profilbild" data-initials="LW" onerror="handleImgError(this)">
+                  <div class="body-col">
+                    <div class="top-line">
+                      <div class="user-wrap">
+                        <span class="username">lias_world</span>
+                      </div>
+                    </div>
+                    <p class="text">NO WAY downloading immediately omg</p>
+                    <div class="meta">vor 39 Min.</div>
+                  </div>
+                  <button class="like-btn" type="button" onclick="toggleLike(this)">
+                    <span class="heart">♡</span>
+                    <span class="like-count">21</span>
+                  </button>
+                </div>
+              </div>
               <form class="reply-form" onsubmit="addReply(event, this, 'lias_world')">
                 <input class="reply-input" type="text" placeholder="Antwort an @lias_world...">
                 <button class="reply-submit" type="submit">Senden</button>
@@ -540,13 +713,40 @@
           </div>
           <button class="like-btn" type="button" onclick="toggleLike(this)">
             <span class="heart">♡</span>
-            <span class="like-count">17</span>
+            <span class="like-count">174</span>
           </button>
         </div>
 
-        <!-- KOMMENTAR 4 -->
-        <div class="comment" data-likes="17" data-order="4">
-          <img class="avatar" src="profil4.jpg" alt="Profilbild 4" data-initials="VI" onerror="handleImgError(this)">
+        <!-- KOMMENTAR 7 (vee_actor.jpeg) -->
+        <div class="comment" data-likes="132" data-order="7">
+          <img class="avatar" src="vee_actor.jpeg" alt="Profilbild vee.updates" data-initials="VU" onerror="handleImgError(this)">
+          <div class="body-col">
+            <div class="top-line">
+              <div class="user-wrap">
+                <span class="username">vee.updates</span>
+              </div>
+            </div>
+            <p class="text">she went from quiet camera girl to literally owning the whole city in 24 hours 🔥👑</p>
+            <div class="meta">vor 36 Min.</div>
+
+            <details class="reply-dropdown">
+              <summary class="reply-summary">Antworten</summary>
+              <div class="replies-container"></div>
+              <form class="reply-form" onsubmit="addReply(event, this, 'vee.updates')">
+                <input class="reply-input" type="text" placeholder="Antwort an @vee.updates...">
+                <button class="reply-submit" type="submit">Senden</button>
+              </form>
+            </details>
+          </div>
+          <button class="like-btn" type="button" onclick="toggleLike(this)">
+            <span class="heart">♡</span>
+            <span class="like-count">132</span>
+          </button>
+        </div>
+
+        <!-- KOMMENTAR 8 (girl_see.jpeg) -->
+        <div class="comment" data-likes="88" data-order="8">
+          <img class="avatar" src="girl_see.jpeg" alt="Profilbild Vee+Ian<3>" data-initials="VI" onerror="handleImgError(this)">
           <div class="body-col">
             <div class="top-line">
               <div class="user-wrap">
@@ -560,14 +760,95 @@
               <summary class="reply-summary">Antworten</summary>
               <div class="replies-container"></div>
               <form class="reply-form" onsubmit="addReply(event, this, 'Vee+Ian<3>')">
-                <input class="reply-input" type="text" placeholder="Antwort an @Vee+Ian=&lt;3&gt;...">
+                <input class="reply-input" type="text" placeholder="Antwort an @Vee+Ian<3>...">
                 <button class="reply-submit" type="submit">Senden</button>
               </form>
             </details>
           </div>
           <button class="like-btn" type="button" onclick="toggleLike(this)">
             <span class="heart">♡</span>
-            <span class="like-count">17</span>
+            <span class="like-count">88</span>
+          </button>
+        </div>
+
+        <!-- KOMMENTAR 9 (vee_headphones.jpeg) -->
+        <div class="comment" data-likes="61" data-order="9">
+          <img class="avatar" src="vee_headphones.jpeg" alt="Profilbild zoe_kicks" data-initials="ZK" onerror="handleImgError(this)">
+          <div class="body-col">
+            <div class="top-line">
+              <div class="user-wrap">
+                <span class="username">zoe_kicks</span>
+              </div>
+            </div>
+            <p class="text">drop the playlist from this live stream pls the vibes are immaculate 🎧✨</p>
+            <div class="meta">vor 19 Min.</div>
+
+            <details class="reply-dropdown">
+              <summary class="reply-summary">Antworten</summary>
+              <div class="replies-container"></div>
+              <form class="reply-form" onsubmit="addReply(event, this, 'zoe_kicks')">
+                <input class="reply-input" type="text" placeholder="Antwort an @zoe_kicks...">
+                <button class="reply-submit" type="submit">Senden</button>
+              </form>
+            </details>
+          </div>
+          <button class="like-btn" type="button" onclick="toggleLike(this)">
+            <span class="heart">♡</span>
+            <span class="like-count">61</span>
+          </button>
+        </div>
+
+        <!-- KOMMENTAR 10 (girl_blonde.jpeg) -->
+        <div class="comment" data-likes="43" data-order="10">
+          <img class="avatar" src="girl_blonde.jpeg" alt="Profilbild chloeee.xoxo" data-initials="CH" onerror="handleImgError(this)">
+          <div class="body-col">
+            <div class="top-line">
+              <div class="user-wrap">
+                <span class="username">chloeee.xoxo</span>
+              </div>
+            </div>
+            <p class="text">bestie really woke up and chose main character energy today 💅🏼🔥</p>
+            <div class="meta">vor 12 Min.</div>
+
+            <details class="reply-dropdown">
+              <summary class="reply-summary">Antworten</summary>
+              <div class="replies-container"></div>
+              <form class="reply-form" onsubmit="addReply(event, this, 'chloeee.xoxo')">
+                <input class="reply-input" type="text" placeholder="Antwort an @chloeee.xoxo...">
+                <button class="reply-submit" type="submit">Senden</button>
+              </form>
+            </details>
+          </div>
+          <button class="like-btn" type="button" onclick="toggleLike(this)">
+            <span class="heart">♡</span>
+            <span class="like-count">43</span>
+          </button>
+        </div>
+
+        <!-- KOMMENTAR 11 (vee_ian_highq.jpeg) -->
+        <div class="comment" data-likes="29" data-order="11">
+          <img class="avatar" src="vee_ian_highq.jpeg" alt="Profilbild veeian_edits" data-initials="VE" onerror="handleImgError(this)">
+          <div class="body-col">
+            <div class="top-line">
+              <div class="user-wrap">
+                <span class="username">veeian_edits</span>
+              </div>
+            </div>
+            <p class="text">just posted a slow-mo edit of them on my page go hype it up!! 🥺❤️</p>
+            <div class="meta">vor 6 Min.</div>
+
+            <details class="reply-dropdown">
+              <summary class="reply-summary">Antworten</summary>
+              <div class="replies-container"></div>
+              <form class="reply-form" onsubmit="addReply(event, this, 'veeian_edits')">
+                <input class="reply-input" type="text" placeholder="Antwort an @veeian_edits...">
+                <button class="reply-submit" type="submit">Senden</button>
+              </form>
+            </details>
+          </div>
+          <button class="like-btn" type="button" onclick="toggleLike(this)">
+            <span class="heart">♡</span>
+            <span class="like-count">29</span>
           </button>
         </div>
       </div>
@@ -581,7 +862,7 @@
   </div>
 
   <script>
-    var nextOrder = 5;
+    var nextOrder = 12;
 
     function handleImgError(img) {
       var fallback = document.createElement("div");
